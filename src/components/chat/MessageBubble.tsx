@@ -20,7 +20,7 @@ export default function MessageBubble({ message }: { message: Message }) {
     <div className={`flex items-start gap-3 my-3 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
       <div
         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-          isUser ? 'bg-purple-900 text-purple-200' : 'bg-[#7C3AED] text-white'
+          isUser ? 'bg-purple-900 text-purple-200' : 'bg-violet-600 text-white'
         }`}
       >
         {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -39,7 +39,7 @@ export default function MessageBubble({ message }: { message: Message }) {
         <div
           className={`p-4 rounded-2xl text-xs sm:text-sm leading-relaxed ${
             isUser
-              ? 'bg-[#7C3AED] text-white rounded-tr-none'
+              ? 'bg-violet-600 text-white rounded-tr-none'
               : message.isError
               ? 'bg-rose-950/50 border border-rose-800 text-rose-200 rounded-tl-none'
               : 'bg-slate-900 border border-slate-800 text-slate-100 rounded-tl-none'

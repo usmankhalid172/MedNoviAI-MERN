@@ -36,7 +36,7 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
     <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-5">
         <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/20 border border-[#7C3AED] text-[#7C3AED] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-violet-600/20 border border-violet-600 text-violet-600 flex items-center justify-center shrink-0">
             <Activity className="w-5 h-5" />
           </div>
           <div>
@@ -55,7 +55,7 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
                 value={formData.age}
                 onChange={(e) => setFormData({ ...formData, age: e.target.value })}
                 placeholder="e.g. 28"
-                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-[#7C3AED] outline-none"
+                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-violet-600 outline-none"
               />
             </div>
             <div>
@@ -63,7 +63,7 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
               <select
                 value={formData.gender}
                 onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-[#7C3AED] outline-none"
+                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-violet-600 outline-none"
               >
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -80,7 +80,7 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
               value={formData.symptoms}
               onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
               placeholder="e.g. Severe headache, persistent cough"
-              className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-[#7C3AED] outline-none"
+              className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-violet-600 outline-none"
             />
           </div>
 
@@ -92,7 +92,7 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
                 value={formData.duration}
                 onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                 placeholder="e.g. 3 days"
-                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-[#7C3AED] outline-none"
+                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-violet-600 outline-none"
               />
             </div>
             <div>
@@ -102,14 +102,14 @@ export default function IntakeModal({ onSubmit }: IntakeModalProps) {
                 value={formData.existingConditions}
                 onChange={(e) => setFormData({ ...formData, existingConditions: e.target.value })}
                 placeholder="e.g. Asthma, Hypertension"
-                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-[#7C3AED] outline-none"
+                className="w-full bg-slate-800 text-slate-100 rounded-lg p-2.5 border border-slate-700 focus:border-violet-600 outline-none"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-medium py-3 rounded-xl transition-all shadow-lg shadow-purple-900/30 text-sm mt-2"
+            className="w-full bg-violet-600 hover:bg-violet-700 text-white font-medium py-3 rounded-xl transition-all shadow-lg shadow-purple-900/30 text-sm mt-2"
           >
             Start Assistant Consultation
           </button>

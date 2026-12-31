@@ -130,3 +130,30 @@ add new changes as new files rather than editing ones already applied.
   editor / service role until an admin panel exists.
 - **WhatsApp reminders** are planned, not built — see
   `docs/WHATSAPP_REMINDERS_PLAN.md` (needs a provider + dedicated number).
+
+## Phase 3 notes (launch prep)
+
+- **Reviews**: patients review completed appointments once
+  (`src/components/reviews/ReviewDialog.tsx`); doctor profiles show
+  reviews + average. Needs the Phase 3 migration (below).
+- **Admin panel** (`/admin`): guarded to `role = 'admin'` in profiles
+  (user_metadata can never grant admin). Lists pending doctors with
+  Approve/Reject and platform counts. Promote an admin via SQL:
+  `update public.profiles set role='admin' where email='you@example.com';`
+- **Slot locking**: partial unique index on
+  `appointments(doctor_id, appointment_date, appointment_time)` for live
+  statuses; the loser of a booking race gets "That time slot has just
+  been booked" and returns to the slot picker.
+- **SEO**: `/sitemap.xml`, `/robots.txt`, and static specialty landing
+  pages at `/specialties/[specialty]` with FAQ JSON-LD, linking into
+  `/doctors?specialty=<name>`. Set `NEXT_PUBLIC_SITE_URL` at deploy.
+- **Urdu toggle (scoped)**: Navbar EN/اردو toggle (persisted) translates
+  navbar + home hero/headings/CTAs with RTL on those sections. Remaining
+  i18n scope: dashboards, booking, chat UI strings, Nastaliq font.
+- **Payments**: no gateway integrated. Booking records pay-at-clinic vs
+  advance JazzCash/Easypaisa preference only — see
+  `docs/PAYMENTS_PLAN.md` for merchant-account options and blockers.
+- **Migration**: apply
+  `supabase/migrations/20261231_reviews_admin_slots_payments.sql` after
+  the Phase 2 migration (reviews table + RLS, admin role/policies,
+  slot index, `appointments.payment_method`). Not applied by Muse.

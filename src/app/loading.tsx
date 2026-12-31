@@ -12,8 +12,8 @@ export default function Loading() {
       </span>
       <p className="text-sm font-medium text-brand-ink">Loading MedNoviAI…</p>
       <div className="w-full max-w-sm space-y-2" aria-hidden>
-        <div className="h-3 animate-pulse rounded bg-[#dbeafe]" />
-        <div className="h-3 w-2/3 animate-pulse rounded bg-[#dbeafe]" />
+        <div className="h-3 animate-pulse rounded bg-text-on-dark-muted" />
+        <div className="h-3 w-2/3 animate-pulse rounded bg-text-on-dark-muted" />
       </div>
     </div>
   );

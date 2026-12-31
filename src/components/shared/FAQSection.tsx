@@ -40,14 +40,14 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-x border-b border-[#244f87] bg-[#102f5f] px-6 py-10 sm:px-10 sm:py-12">
+    <section id="faq" className="border-x border-b border-navy-600 bg-navy-900 px-6 py-10 sm:px-10 sm:py-12">
       <div className="mx-auto max-w-4xl text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-[#1e4f8d] text-[#bfdbfe]">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-navy-700 text-blue-200">
           <CircleHelp className="size-6" />
         </span>
-        <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-[#bfdbfe]">Need to know</p>
+        <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">Need to know</p>
         <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Frequently Asked Questions</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#dbeafe] sm:text-base">
+        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-text-on-dark-muted sm:text-base">
           Find clear answers about the AI assistant, doctor recommendations, appointments, and how MedNoviAI supports your healthcare journey.
         </p>
       </div>
@@ -57,18 +57,18 @@ export default function FAQSection() {
           const isOpen = openIndex === index;
 
           return (
-            <div key={faq.question} className="overflow-hidden rounded-2xl border border-[#3769a4] bg-[#163e76] shadow-sm">
+            <div key={faq.question} className="overflow-hidden rounded-2xl border border-navy-500 bg-navy-800 shadow-sm">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-[#1e4f8d] sm:px-6"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-white transition-colors hover:bg-navy-700 sm:px-6"
               >
                 <span>{faq.question}</span>
-                <ChevronDown className={`size-5 shrink-0 text-[#bfdbfe] transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`size-5 shrink-0 text-blue-200 transition-transform ${isOpen ? "rotate-180" : ""}`} />
               </button>
               {isOpen && (
-                <div className="border-t border-[#3769a4] px-5 pb-5 pt-4 text-sm leading-6 text-[#dbeafe] sm:px-6">
+                <div className="border-t border-navy-500 px-5 pb-5 pt-4 text-sm leading-6 text-text-on-dark-muted sm:px-6">
                   {faq.answer}
                 </div>
               )}

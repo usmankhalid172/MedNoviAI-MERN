@@ -342,7 +342,7 @@ export default function PatientDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50/70 text-slate-800">
-        <header className="sticky top-0 z-40 bg-[#173b68] px-4 sm:px-8 py-3.5">
+        <header className="sticky top-0 z-40 bg-brand-ink px-4 sm:px-8 py-3.5">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="h-7 w-7 rounded-md bg-white/20 animate-pulse" />
@@ -428,10 +428,10 @@ export default function PatientDashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/70 text-slate-800">
-      <header className="sticky top-0 z-40 bg-[#173b68] px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-40 bg-brand-ink px-4 sm:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Stethoscope className="w-6 h-6 text-[#93c5fd]" />
+            <Stethoscope className="w-6 h-6 text-blue-300" />
             <span className="text-lg font-bold text-white tracking-tight">
               MedNoviAI
             </span>
@@ -442,7 +442,7 @@ export default function PatientDashboardPage() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-sm font-semibold text-[#dbeafe] hover:text-white transition-colors"
+                className="text-sm font-semibold text-text-on-dark-muted hover:text-white transition-colors"
               >
                 {link.label}
               </Link>
@@ -489,7 +489,7 @@ export default function PatientDashboardPage() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg text-sm font-semibold text-[#dbeafe] hover:bg-white/10 hover:text-white transition-colors"
+                  className="px-3 py-2 rounded-lg text-sm font-semibold text-text-on-dark-muted hover:bg-white/10 hover:text-white transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -498,14 +498,14 @@ export default function PatientDashboardPage() {
 
             <div className="pt-3 border-t border-white/20 flex items-center justify-between px-3">
               <div className="flex items-center gap-3">
-                <Avatar className="h-8 w-8 bg-[#2563eb] text-white">
-                  <AvatarFallback className="bg-[#2563eb] text-white font-bold text-xs">
+                <Avatar className="h-8 w-8 bg-brand-primary text-white">
+                  <AvatarFallback className="bg-brand-primary text-white font-bold text-xs">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="text-xs font-bold text-white">{userName}</p>
-                  <p className="text-[10px] text-[#93c5fd] font-semibold">Patient Account</p>
+                  <p className="text-[10px] text-blue-300 font-semibold">Patient Account</p>
                 </div>
               </div>
 
@@ -525,14 +525,14 @@ export default function PatientDashboardPage() {
         <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <Link href="/" className="font-semibold transition-colors hover:text-[#2563eb]">
+              <Link href="/" className="font-semibold transition-colors hover:text-brand-primary">
                 Home
               </Link>
             </li>
             <li>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
             </li>
-            <li aria-current="page" className="font-semibold text-[#2563eb]">
+            <li aria-current="page" className="font-semibold text-brand-primary">
               Patient Dashboard
             </li>
           </ol>
@@ -553,7 +553,7 @@ export default function PatientDashboardPage() {
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <Link href="/appointment/book" className="w-full sm:w-auto">
               <Button className="w-full bg-blue-500 hover:bg-blue-700 text-white font-semibold text-xs
-                rounded-xl shadow-md shadow-[#2563eb]/20 h-10 px-4 gap-2 cursor-pointer">
+                rounded-xl shadow-md shadow-brand-primary/20 h-10 px-4 gap-2 cursor-pointer">
                 <Calendar className="w-4 h-4" />
                 <span>Book Appointment</span>
               </Button>
@@ -562,7 +562,7 @@ export default function PatientDashboardPage() {
         </div>
 
         {/* AI Banner */}
-        <div className="relative overflow-hidden bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 sm:p-8 rounded-3xl shadow-xl">
+        <div className="relative overflow-hidden bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl">
           <div className="relative z-10 max-w-xl space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-semibold border border-blue-400/30">
               <Stethoscope className="w-3.5 h-3.5" /> MedNovi AI Active
@@ -588,7 +588,7 @@ export default function PatientDashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           {/* UPCOMING APPOINTMENTS CARD */}
-          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xl underline font-bold text-white flex items-center gap-2">
                 <CalendarClock className="w-5 h-5" /> Upcoming Appointments
@@ -670,7 +670,7 @@ export default function PatientDashboardPage() {
           </div>
 
           {/* RECENT APPOINTMENTS CARD */}
-          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xl underline font-bold text-white flex items-center gap-2">
                 <History className="w-5 h-5" /> Recent Appointments
@@ -747,7 +747,7 @@ export default function PatientDashboardPage() {
         {/* ─── Doctor's decision on each booking ─── */}
         <section
           aria-label="Doctor's decision on your bookings"
-          className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4"
+          className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-extrabold text-white underline flex items-center gap-2">
@@ -755,7 +755,7 @@ export default function PatientDashboardPage() {
               Booking Approval Status
             </h2>
 
-            <span className="text-xs font-semibold bg-blue-50 text-[#2563eb] px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold bg-blue-50 text-brand-primary px-3 py-1 rounded-full">
               {appointmentsLoading
                 ? "Checking…"
                 : `${awaitingApproval.length} awaiting doctor`}
@@ -844,10 +844,10 @@ export default function PatientDashboardPage() {
         {/* Vitals */}
         <div>
           <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#2563eb]" /> Health Vitals Overview
+            <Activity className="w-4 h-4 text-brand-primary" /> Health Vitals Overview
           </h2>
           <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center shadow-sm">
-            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#e8f1ff] text-[#2563eb]">
+            <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#e8f1ff] text-brand-primary">
               <Heart className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-800">No vital signs recorded yet</h3>
@@ -859,7 +859,7 @@ export default function PatientDashboardPage() {
 
         {/* Bottom Action Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xl underline font-bold text-white"> Find Specialists: </h3>
               <Link
@@ -883,7 +883,7 @@ export default function PatientDashboardPage() {
             </Link>
           </div>
 
-          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-[#1e3a8a] text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div className="bg-linear-to-r from-[#0e2a47] via-[#102a45] to-blue-900 text-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-xl underline font-bold text-white"> Appointments: </h3>
               <Link

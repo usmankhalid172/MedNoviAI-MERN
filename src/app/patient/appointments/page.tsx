@@ -10,6 +10,9 @@ import EmptyAppointments from "@/components/appointments/EmptyAppointments";
 import CancelModal from "@/components/appointments/CancelModal";
 import RescheduleModal from "@/components/appointments/RescheduleModal";
 import Navbar from "@/components/shared/Navbar";
+import ReviewDialog from "@/components/reviews/ReviewDialog";
+import { canReviewAppointment } from "@/lib/reviews";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import Link from "next/link";
 
 type Tab = "upcoming" | "past";
@@ -36,6 +39,8 @@ export default function AppointmentsPage() {
   const [activeTab, setActiveTab] = useState<Tab>("upcoming");
 
   const [cancelId, setCancelId] = useState<string | null>(null);
+  const [reviewAppt, setReviewAppt] = useState<Appointment | null>(null);
+  const [reviewedIds, setReviewedIds] = useState<Set<string>>(new Set());
   const [rescheduleAppt, setRescheduleAppt] = useState<Appointment | null>(null);
 
   // Bumped after a cancel or reschedule so the list refetches. This used to be
@@ -95,6 +100,21 @@ export default function AppointmentsPage() {
       )
     );
     setLoading(false);
+
+    if (isSupabaseConfigured && supabase) {
+      const ids = result.data.appointments.map((row) => row.id);
+      if (ids.length > 0) {
+        const { data: reviewRows, error: reviewError } = await supabase
+          .from("reviews")
+          .select("appointment_id")
+          .in("appointment_id", ids);
+        if (!reviewError && Array.isArray(reviewRows) && mountedRef.current) {
+          setReviewedIds(
+            new Set(reviewRows.map((row) => String(row.appointment_id)))
+          );
+        }
+      }
+    }
   };
 
   useEffect(() => {
@@ -234,13 +254,27 @@ export default function AppointmentsPage() {
           ) : (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {displayed.map((appt) => (
-                <AppointmentCard
-                  key={appt.id}
-                  appointment={appt}
-                  onCancel={() => setCancelId(appt.id)}
-                  onReschedule={() => setRescheduleAppt(appt)}
-                  showActions={activeTab === "upcoming"}
-                />
+                <div key={appt.id} className="space-y-2">
+                  <AppointmentCard
+                    appointment={appt}
+                    onCancel={() => setCancelId(appt.id)}
+                    onReschedule={() => setRescheduleAppt(appt)}
+                    showActions={activeTab === "upcoming"}
+                  />
+                  {reviewedIds.has(appt.id) ? (
+                    <p className="text-sm font-medium text-green-700">
+                      ✓ You reviewed this visit
+                    </p>
+                  ) : canReviewAppointment(appt, false) ? (
+                    <button
+                      type="button"
+                      onClick={() => setReviewAppt(appt)}
+                      className="rounded-lg border border-brand-primary px-4 py-2 text-sm font-semibold text-brand-primary hover:bg-surface-soft"
+                    >
+                      Write review
+                    </button>
+                  ) : null}
+                </div>
               ))}
             </div>
           )}
@@ -252,6 +286,19 @@ export default function AppointmentsPage() {
           appointmentId={cancelId}
           onClose={() => setCancelId(null)}
           onSuccess={refresh}
+        />
+      )}
+
+      {reviewAppt && reviewAppt.doctor_id && (
+        <ReviewDialog
+          appointmentId={reviewAppt.id}
+          doctorId={reviewAppt.doctor_id}
+          doctorName={reviewAppt.doctor?.full_name || "your doctor"}
+          onClose={() => setReviewAppt(null)}
+          onSuccess={() => {
+            setReviewedIds((prev) => new Set(prev).add(reviewAppt.id));
+            setReviewAppt(null);
+          }}
         />
       )}
 

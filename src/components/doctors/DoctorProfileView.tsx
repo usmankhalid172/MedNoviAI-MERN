@@ -216,28 +216,28 @@ function ProfileSkeleton() {
         <Card className="border-0 shadow-lg">
           <CardContent className="p-6 md:p-8">
             <div className="flex flex-col items-start gap-6 md:flex-row md:items-start">
-              <div className="size-32 md:size-40 rounded-full bg-[#1e4f8d] animate-pulse shrink-0 border-4 border-[#3769a4]" />
+              <div className="size-32 md:size-40 rounded-full bg-navy-700 animate-pulse shrink-0 border-4 border-navy-500" />
               <div className="flex-1 space-y-4">
                 <div className="space-y-2">
-                  <div className="h-8 w-48 rounded bg-[#1e4f8d] animate-pulse" />
-                  <div className="h-5 w-24 rounded bg-[#1e4f8d] animate-pulse" />
+                  <div className="h-8 w-48 rounded bg-navy-700 animate-pulse" />
+                  <div className="h-5 w-24 rounded bg-navy-700 animate-pulse" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="h-4 w-36 rounded bg-[#1e4f8d] animate-pulse" />
-                  <div className="h-4 w-28 rounded bg-[#1e4f8d] animate-pulse" />
-                  <div className="h-4 w-48 rounded bg-[#1e4f8d] animate-pulse" />
-                  <div className="h-4 w-32 rounded bg-[#1e4f8d] animate-pulse" />
+                  <div className="h-4 w-36 rounded bg-navy-700 animate-pulse" />
+                  <div className="h-4 w-28 rounded bg-navy-700 animate-pulse" />
+                  <div className="h-4 w-48 rounded bg-navy-700 animate-pulse" />
+                  <div className="h-4 w-32 rounded bg-navy-700 animate-pulse" />
                 </div>
               </div>
               <div className="w-full md:w-auto space-y-2">
-                <div className="h-11 w-full md:w-48 rounded-xl bg-[#1e4f8d] animate-pulse" />
+                <div className="h-11 w-full md:w-48 rounded-xl bg-navy-700 animate-pulse" />
               </div>
             </div>
           </CardContent>
         </Card>
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-32 rounded-xl bg-[#163e76] animate-pulse border border-[#3769a4]" />
+            <div key={i} className="h-32 rounded-xl bg-navy-800 animate-pulse border border-navy-500" />
           ))}
         </div>
       </div>
@@ -450,11 +450,24 @@ export default function DoctorProfileView({ doctorId }: { doctorId: string }) {
       if (!isSupabaseConfigured || !supabase) return;
 
       try {
-        const { data, error } = await supabase
-          .from("doctor_reviews")
+        // Phase 3 reviews table first; legacy doctor_reviews as fallback
+        // until the migration is applied everywhere.
+        let { data, error } = await supabase
+          .from("reviews")
           .select("*")
           .eq("doctor_id", doctorId)
           .order("created_at", { ascending: false });
+        if (error || !Array.isArray(data) || data.length === 0) {
+          const legacy = await supabase
+            .from("doctor_reviews")
+            .select("*")
+            .eq("doctor_id", doctorId)
+            .order("created_at", { ascending: false });
+          if (!legacy.error && Array.isArray(legacy.data) && legacy.data.length > 0) {
+            data = legacy.data;
+            error = null;
+          }
+        }
 
         if (cancelled || error || !Array.isArray(data)) return;
 
@@ -620,11 +633,11 @@ export default function DoctorProfileView({ doctorId }: { doctorId: string }) {
     <PageLayout>
       <div className="doctor-profile-page mx-auto max-w-5xl min-w-0 space-y-8 rounded-3xl px-4 py-6 sm:px-5 md:py-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs">
-          <Link href="/" className="font-semibold text-[#dbeafe] transition-opacity hover:opacity-80">Home</Link>
-          <ChevronRight className="size-3.5 text-[#93c5fd]" />
-          <Link href="/doctors" className="font-semibold text-[#dbeafe] transition-opacity hover:opacity-80">Doctors</Link>
-          <ChevronRight className="size-3.5 text-[#93c5fd]" />
-          <span className="font-semibold text-[#93c5fd]">{doctor.name}</span>
+          <Link href="/" className="font-semibold text-text-on-dark-muted transition-opacity hover:opacity-80">Home</Link>
+          <ChevronRight className="size-3.5 text-blue-300" />
+          <Link href="/doctors" className="font-semibold text-text-on-dark-muted transition-opacity hover:opacity-80">Doctors</Link>
+          <ChevronRight className="size-3.5 text-blue-300" />
+          <span className="font-semibold text-blue-300">{doctor.name}</span>
         </nav>
 
         <Link href="/doctors"
@@ -834,7 +847,11 @@ export default function DoctorProfileView({ doctorId }: { doctorId: string }) {
               </div>
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <p className="text-3xl font-bold text-primary">{doctor.rating}</p>
+                  <p className="text-3xl font-bold text-primary">
+                    {reviews.length > 0
+                      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
+                      : doctor.rating}
+                  </p>
                   <p className="text-xs text-muted-foreground">out of 5</p>
                 </div>
                 <div>

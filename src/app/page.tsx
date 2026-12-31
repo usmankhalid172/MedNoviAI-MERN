@@ -23,6 +23,7 @@ import Footer from "@/components/shared/Footer";
 import FAQSection from "@/components/shared/FAQSection";
 import Navbar from "@/components/shared/Navbar";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/context/LanguageContext";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const features = [
@@ -120,37 +121,38 @@ export default function Home() {
         }
     }, [user, router]);
 
+    const { t, dir } = useLanguage();
     const dashboardHref = user?.role === "doctor" ? "/doctor/dashboard" : "/patient/dashboard";
 
     return (
         <div className="min-h-screen bg-[#fcfcfb] text-[#171717]">
             <Navbar />
-            <main className="landing-page w-full overflow-x-clip pb-8">
+            <main dir={dir} className="landing-page w-full overflow-x-clip pb-8">
                 <section className="relative grid overflow-hidden border-x border-b border-[#dedede] bg-surface-soft px-6 pb-14 pt-12 sm:px-10 lg:grid-cols-[1.05fr_.95fr] lg:px-14 lg:pb-20 lg:pt-16">
                     <div className="absolute -left-24 -top-28 size-72 rounded-full bg-[#e3efff]" />
                     <div className="relative z-10 max-w-155 min-w-0">
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#cbdcf5] bg-white px-3 py-1 text-xs font-semibold text-brand-primary"><Sparkles className="size-3.5" /> AI-powered healthcare</div>
-                        <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-[#111827] sm:text-6xl">Your AI-Powered Health Assistant — <span className="text-brand-primary">Book Doctors Instantly</span></h1>
-                        <p className="mt-5 max-w-lg text-base leading-7 text-[#68717c] sm:text-lg">Describe your symptoms, get doctor recommendations, and book appointments in minutes.</p>
+                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#cbdcf5] bg-white px-3 py-1 text-xs font-semibold text-brand-primary"><Sparkles className="size-3.5" /> {t("heroBadge")}</div>
+                        <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-[#111827] sm:text-6xl">{t("heroTitleA")} <span className="text-brand-primary">{t("heroTitleB")}</span></h1>
+                        <p className="mt-5 max-w-lg text-base leading-7 text-[#68717c] sm:text-lg">{t("heroSub")}</p>
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                             <Link href={user ? dashboardHref : "/signup"} className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-primary px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary-hover">
-                                {user ? `Go to Dashboard (${user.name})` : "Book an Appointment"} <ArrowRight className="size-4" />
+                                {user ? `Go to Dashboard (${user.name})` : t("bookAppointment")} <ArrowRight className="size-4" />
                             </Link>
-                            <Link href="/chat" className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-brand-primary bg-white px-5 text-sm font-semibold text-brand-primary transition-colors hover:bg-surface-soft"> Chat with AI <MessageCircle className="size-4" /></Link>
+                            <Link href="/chat" className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-brand-primary bg-white px-5 text-sm font-semibold text-brand-primary transition-colors hover:bg-surface-soft"> {t("chatWithAi")} <MessageCircle className="size-4" /></Link>
                         </div>
-                        <div className="mt-8 flex flex-wrap gap-5 text-xs font-medium text-[#66717c]"><span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-4 text-[#10b981]" /> Secure and private</span><span className="inline-flex items-center gap-1.5"><Clock3 className="size-4 text-[#10b981]" /> Available 24/7</span></div>
+                        <div className="mt-8 flex flex-wrap gap-5 text-xs font-medium text-[#66717c]"><span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-4 text-emerald-500" /> {t("securePrivate")}</span><span className="inline-flex items-center gap-1.5"><Clock3 className="size-4 text-emerald-500" /> {t("available247")}</span></div>
                     </div>
                     <HeroVisual />
                 </section>
 
                 <section id="how-it-works" className="border-x border-b border-[#cfe0f5] bg-[#f4f9ff] px-6 py-10 sm:px-10 sm:py-12">
-                    <SectionHeading title="How Does It Work" subtitle="Three simple steps to better care" />
+                    <SectionHeading title={t("howTitle")} subtitle={t("howSub")} />
                     <p className="mt-4 max-w-2xl text-sm leading-6 text-[#60758b] sm:text-base">Getting the right
                      care should feel simple. MedNoviAI listens to your concern, helps you understand the next step,
                      and connects you with a trusted doctor when you are ready.</p>
                      <div className="mt-8 grid gap-4 md:grid-cols-3">
                         {steps.map(({ icon: Icon, title, text }, index) => (
-                            <div key={title} className="group relative rounded-2xl border border-[#cfe0f5] bg-transparent p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-[#2563eb]/10">
+                            <div key={title} className="group relative rounded-2xl border border-[#cfe0f5] bg-transparent p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-brand-primary/10">
                                 <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#e8f1ff] text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white"><Icon className="size-7" /></div>
                                 <h3 className="mt-5 text-base font-bold text-brand-ink">{title}</h3>
                                 <p className="mt-2 text-sm leading-6 text-[#66798b]">{text}</p>
@@ -161,11 +163,11 @@ export default function Home() {
                 </section>
 
                 <section className="border-x border-b border-[#cfe0f5] bg-white px-6 py-10 sm:px-10 sm:py-12">
-                    <SectionHeading title="Features of Platform" subtitle="Everything you need for a clearer care journey" />
+                    <SectionHeading title={t("featuresTitle")} subtitle={t("featuresSub")} />
                     <p className="mt-4 max-w-2xl text-sm leading-6 text-[#60758b] sm:text-base">From your first question to your confirmed appointment, every part of the platform is designed to save time, reduce uncertainty, and keep your healthcare experience in one trusted place.</p>
                     <div className="mt-8 grid gap-4 md:grid-cols-3">
                         {features.map(({ icon: Icon, title, text, image }) => (
-                            <div key={title} className="group overflow-hidden rounded-2xl border border-[#cfe0f5] bg-linear-to-br from-white to-[#f4f9ff] p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-[#2563eb]/10">
+                            <div key={title} className="group overflow-hidden rounded-2xl border border-[#cfe0f5] bg-linear-to-br from-white to-[#f4f9ff] p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-brand-primary/10">
                                 <div className="relative h-32 overflow-hidden rounded-xl border border-[#cfe0f5] bg-navy-700">
                                     <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{ backgroundImage: `url('${image}')` }} />
                                     <div className="absolute inset-0 bg-navy-900/35" />
@@ -179,7 +181,7 @@ export default function Home() {
                 </section>
 
                 <section id="doctors" className="border-x border-b border-[#cfe0f5] bg-[#f4f9ff] px-6 py-10 sm:px-10 sm:py-12">
-                    <SectionHeading title="Featured Doctors" subtitle="Meet trusted doctors ready to help" />
+                    <SectionHeading title={t("featuredTitle")} subtitle={t("featuredSub")} />
                     <p className="mt-4 max-w-2xl text-sm leading-6 text-[#60758b] sm:text-base">
                         Every doctor on MedNoviAI is selected to help you make a confident choice. Compare specialties, patient
                         ratings, and profiles before booking the care that feels right for you.</p>
@@ -211,7 +213,7 @@ export default function Home() {
                     ) : (
                         <div className="mt-8 grid gap-4 md:grid-cols-3">
                             {featuredDoctors.map((doctor) => (
-                                <div key={doctor.id} className="group rounded-2xl border border-[#cfe0f5] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-[#2563eb]/10">
+                                <div key={doctor.id} className="group rounded-2xl border border-[#cfe0f5] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8db8ed] hover:shadow-lg hover:shadow-brand-primary/10">
                                     <div className="flex items-start justify-between">
                                         <div className="flex size-16 items-center justify-center overflow-hidden rounded-2xl bg-[#e8f1ff] text-base font-bold text-brand-primary shadow-inner">
                                             {doctor.image ? (
@@ -243,16 +245,16 @@ export default function Home() {
                 </section>
 
                 <section className="border-x border-b border-[#dedede] bg-white px-6 py-10 sm:px-10 sm:py-12">
-                    <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-brand-primary-hover via-brand-primary to-[#4f46e5] px-6 py-10 text-center text-white shadow-xl shadow-[#2563eb]/20 sm:px-10">
+                    <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-brand-primary-hover via-brand-primary to-[#4f46e5] px-6 py-10 text-center text-white shadow-xl shadow-brand-primary/20 sm:px-10">
                         <div className="absolute -right-16 -top-20 size-52 rounded-full border border-white/20" />
                         <div className="absolute -bottom-24 -left-10 size-56 rounded-full border border-white/15" />
                         <div className="relative">
                             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100"><Sparkles className="size-3.5" /> Your care journey starts here</span>
-                            <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Ready to get started? Free to start — no card required.</h2>
+                            <h2 className="mx-auto mt-4 max-w-2xl text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{t("ctaTitle")}</h2>
                             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-blue-100">Take the first step toward clearer health decisions. Chat with MedNoviAI, explore trusted doctors, and book your appointment when you are ready.</p>
                             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                                 <Link href={user ? dashboardHref : "/signup"} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-brand-primary shadow-sm transition-colors hover:bg-blue-50">
-                                    {user ? `Go to Dashboard (${user.name})` : "Register for Free"} <ArrowRight className="size-4" />
+                                    {user ? `Go to Dashboard (${user.name})` : t("registerFree")} <ArrowRight className="size-4" />
                                 </Link>
                                 {!user && <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-lg border border-white/60 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10">Login</Link>}
                             </div>
@@ -269,13 +271,13 @@ export default function Home() {
 function HeroVisual() {
     return (
         <div className="relative mt-12 flex min-h-70 items-center justify-center lg:mt-0 lg:min-h-97.5" aria-hidden>
-            <div className="absolute size-64 rounded-full bg-[#dbeafe] sm:size-80" />
+            <div className="absolute size-64 rounded-full bg-text-on-dark-muted sm:size-80" />
             <div className="relative z-10 w-full max-w-sm space-y-3 px-2">
-                <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-lg shadow-[#2563eb]/10">
+                <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-lg shadow-brand-primary/10">
                     <div className="flex items-center gap-2 text-xs font-semibold text-brand-primary">
                         <span className="flex size-7 items-center justify-center rounded-lg bg-[#e8f1ff]"><Bot className="size-4" /></span>
                         AI triage assistant
-                        <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium text-[#10b981]"><span className="size-1.5 rounded-full bg-[#10b981]" /> Online</span>
+                        <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium text-emerald-500"><span className="size-1.5 rounded-full bg-emerald-500" /> Online</span>
                     </div>
                     <p className="mt-3 rounded-xl bg-surface-soft p-3 text-xs leading-5 text-brand-ink">
                         &ldquo;I have had a fever and body pain since yesterday.&rdquo;
@@ -284,18 +286,18 @@ function HeroVisual() {
                         Thanks for sharing. A general physician can help — here are the next available slots near you.
                     </p>
                 </div>
-                <div className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-4 shadow-lg shadow-[#2563eb]/10">
+                <div className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-4 shadow-lg shadow-brand-primary/10">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#e8f1ff] text-brand-primary"><Stethoscope className="size-5" /></span>
                     <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold text-brand-ink">General Physician</p>
                         <p className="text-xs text-[#60758b]">Next available slot today</p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#dcfce7] px-2.5 py-1 text-[10px] font-semibold text-[#16a34a]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-success-light px-2.5 py-1 text-[10px] font-semibold text-success">
                         <CalendarCheck2 className="size-3" /> Bookable
                     </span>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl border border-border-subtle bg-white px-4 py-3 text-xs font-medium text-[#60758b] shadow-lg shadow-[#2563eb]/10">
-                    <HeartPulse className="size-4 text-[#10b981]" />
+                <div className="flex items-center gap-2 rounded-2xl border border-border-subtle bg-white px-4 py-3 text-xs font-medium text-[#60758b] shadow-lg shadow-brand-primary/10">
+                    <HeartPulse className="size-4 text-emerald-500" />
                     Talk to our AI assistant — guidance before you see a doctor
                 </div>
             </div>

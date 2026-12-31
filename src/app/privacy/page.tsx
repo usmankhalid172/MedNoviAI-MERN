@@ -83,7 +83,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-[#60758b]">
           Effective date: 31 December 2026
         </p>
-        <p className="mt-6 text-sm leading-6 text-[#334155]">
+        <p className="mt-6 text-sm leading-6 text-text-secondary">
           MedNoviAI helps you describe symptoms, find doctors and book
           appointments. Because this involves health information, we treat
           your data with particular care. This policy explains what we
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
             {section.body.map((paragraph) => (
               <p
                 key={paragraph}
-                className="mt-2 text-sm leading-6 text-[#334155]"
+                className="mt-2 text-sm leading-6 text-text-secondary"
               >
                 {paragraph}
               </p>

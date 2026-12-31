@@ -202,6 +202,11 @@ function BookAppointmentContent() {
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [selectedDate, setSelectedDate] = useState(getTodayLocalDate());
   const [selectedTime, setSelectedTime] = useState("");
+  // Phase 3: honest payment choice — no gateway is integrated yet, so
+  // advance payment is arranged after confirmation, never charged here.
+  const [paymentMethod, setPaymentMethod] = useState<
+    "pay_at_clinic" | "advance_wallet"
+  >("pay_at_clinic");
   
   const [timeSlots, setTimeSlots] = useState<string[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
@@ -416,7 +421,10 @@ function BookAppointmentContent() {
         doctorId: selectedDoctor!.id,
         date: selectedDate,
         time: appointmentTime,
-        notes: null,
+        notes:
+          paymentMethod === "advance_wallet"
+            ? "[Payment: Advance via JazzCash/Easypaisa — details to be shared after confirmation]"
+            : "[Payment: Pay at clinic]",
       });
 
       if (!result.ok) {
@@ -712,9 +720,40 @@ function BookAppointmentContent() {
                     <p className="text-sm text-slate-500">Date</p>
                     <p className="font-semibold text-slate-900">{selectedDate}</p>
                   </div>
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                     <p className="text-sm text-slate-500">Time</p>
                     <p className="font-semibold text-slate-900">{selectedTime}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">Payment</p>
+                    <div className="mt-3 space-y-2" role="radiogroup" aria-label="Payment method">
+                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-3">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          checked={paymentMethod === "pay_at_clinic"}
+                          onChange={() => setPaymentMethod("pay_at_clinic")}
+                          className="mt-1"
+                        />
+                        <span>
+                          <span className="block text-sm font-semibold text-slate-900">Pay at clinic</span>
+                          <span className="block text-sm text-slate-500">Pay the consultation fee at your visit.</span>
+                        </span>
+                      </label>
+                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-3">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          checked={paymentMethod === "advance_wallet"}
+                          onChange={() => setPaymentMethod("advance_wallet")}
+                          className="mt-1"
+                        />
+                        <span>
+                          <span className="block text-sm font-semibold text-slate-900">Advance via JazzCash / Easypaisa</span>
+                          <span className="block text-sm text-slate-500">Payment details will be shared after your booking is confirmed. Nothing is charged now.</span>
+                        </span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>

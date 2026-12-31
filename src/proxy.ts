@@ -5,7 +5,7 @@ import { decideGuard, resolveRole } from "@/lib/auth/roleGuard";
 /**
  * Route guard (Next.js 16 "proxy" convention, formerly middleware).
  *
- * Protects /doctor/* (doctor role) and /patient/* (patient role):
+ * Protects /doctor/* (doctor), /patient/* (patient) and /admin/* (admin):
  * - unauthenticated  -> /login?next=<path>
  * - wrong role       -> /unauthorized
  *
@@ -95,5 +95,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/doctor/:path*", "/patient/:path*"],
+  matcher: ["/doctor/:path*", "/patient/:path*", "/admin/:path*"],
 };

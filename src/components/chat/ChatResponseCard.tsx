@@ -64,7 +64,7 @@ export const ChatResponseCard: React.FC<ChatResponseCardProps> = ({
               <button
                 key={idx}
                 onClick={() => onPromptClick && onPromptClick(prompt)}
-                className="rounded-full border border-blue-500/30 bg-[#173b68]/70 px-3 py-1 text-[11px] text-blue-200 hover:bg-[#173b68] hover:text-white transition-all cursor-pointer"
+                className="rounded-full border border-blue-500/30 bg-brand-ink/70 px-3 py-1 text-[11px] text-blue-200 hover:bg-brand-ink hover:text-white transition-all cursor-pointer"
               >
                 {prompt}
               </button>

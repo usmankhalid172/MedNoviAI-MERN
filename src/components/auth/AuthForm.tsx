@@ -162,40 +162,40 @@ export default function AuthForm({ mode }: AuthFormProps) {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#102f5f] px-4 py-8 sm:px-6">
+    <main className="flex min-h-screen items-center justify-center bg-navy-900 px-4 py-8 sm:px-6">
       {toastMessage && (
         <div className={`fixed right-4 top-4 z-50 flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-black/20 animate-in fade-in slide-in-from-top-2 ${toastMessage.type === "success"? "bg-green-600" : "bg-red-600"}`}>
           {toastMessage.type === "success"? <CheckCircle2 className="size-4 shrink-0" /> : <XCircle className="size-4 shrink-0" />}
           <span>{toastMessage.text}</span>
         </div>
       )}
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-[#3769a4] bg-[#163e76] shadow-2xl shadow-[#081e42]/40 lg:grid-cols-[.9fr_1.1fr]">
-        <aside className="relative hidden overflow-hidden bg-[#1e4f8d] p-10 lg:flex lg:flex-col lg:justify-between">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-navy-500 bg-navy-800 shadow-2xl shadow-[#081e42]/40 lg:grid-cols-[.9fr_1.1fr]">
+        <aside className="relative hidden overflow-hidden bg-navy-700 p-10 lg:flex lg:flex-col lg:justify-between">
           <div className="absolute -right-24 -top-24 size-72 rounded-full border border-white/10" />
           <div className="relative">
-            <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white"><Stethoscope className="size-5 text-[#93c5fd]" />MedNoviAI</Link>
+            <Link href="/" className="flex items-center gap-2 text-lg font-bold text-white"><Stethoscope className="size-5 text-blue-300" />MedNoviAI</Link>
             <div className="mt-20">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 text-[#bfdbfe]"><HeartPulse className="size-6" /></span>
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-white/10 text-blue-200"><HeartPulse className="size-6" /></span>
               <h1 className="mt-6 max-w-sm text-4xl font-bold leading-tight text-white">Healthcare that listens before it treats.</h1>
-              <p className="mt-5 max-w-sm text-sm leading-6 text-[#dbeafe]">Connect with intelligent guidance and trusted doctors through one calm, secure healthcare experience.</p>
+              <p className="mt-5 max-w-sm text-sm leading-6 text-text-on-dark-muted">Connect with intelligent guidance and trusted doctors through one calm, secure healthcare experience.</p>
             </div>
           </div>
-          <div className="relative flex items-center gap-2 text-xs text-[#dbeafe]"><ShieldCheck className="size-4 text-[#93c5fd]" />Your health information is handled with care</div>
+          <div className="relative flex items-center gap-2 text-xs text-text-on-dark-muted"><ShieldCheck className="size-4 text-blue-300" />Your health information is handled with care</div>
         </aside>
         <section className="min-w-0 bg-white p-6 sm:p-10">
           <Link href="/" className="mb-6 inline-flex items-center gap-1.5 rounded-2xl bg-blue-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700"><ArrowLeft className="size-3.5" />Back to Home</Link>
-          <div className="mb-8 lg:hidden"><Link href="/" className="flex items-center gap-2 text-lg font-bold text-[#173b68]"><Stethoscope className="size-5 text-[#2563eb]" />MedNoviAI</Link></div>
+          <div className="mb-8 lg:hidden"><Link href="/" className="flex items-center gap-2 text-lg font-bold text-brand-ink"><Stethoscope className="size-5 text-brand-primary" />MedNoviAI</Link></div>
           <div className="max-w-md">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563eb]">{isSignUp? "Join the care community" : "Welcome back"}</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#173b68]">{isSignUp? "Create your account" : "Sign in to MedNoviAI"}</h2>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-primary">{isSignUp? "Join the care community" : "Welcome back"}</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-brand-ink">{isSignUp? "Create your account" : "Sign in to MedNoviAI"}</h2>
             <p className="mt-3 text-sm leading-6 text-[#65798d]">{isSignUp? "Choose how you will use MedNoviAI so we can personalize your experience." : "Continue your health journey with your AI assistant and care team."}</p>
           </div>
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div>
-              <p className="mb-2 text-sm font-semibold text-[#173b68]">I am joining as</p>
+              <p className="mb-2 text-sm font-semibold text-brand-ink">I am joining as</p>
               <div className="grid grid-cols-2 gap-3">
                 {(["patient", "doctor"] as Role[]).map((option) => (
-                  <button key={option} type="button" onClick={() => setRole(option)} className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold capitalize transition-colors ${role === option? "border-[#2563eb] bg-[#e8f1ff] text-[#2563eb]" : "border-[#d5e2ef] bg-white text-[#718399] hover:border-[#93b9e9]"}`}>
+                  <button key={option} type="button" onClick={() => setRole(option)} className={`rounded-xl border px-4 py-3 text-left text-sm font-semibold capitalize transition-colors ${role === option? "border-brand-primary bg-[#e8f1ff] text-brand-primary" : "border-border-subtle bg-white text-[#718399] hover:border-[#93b9e9]"}`}>
                     <span className="block">{option}</span>
                     <span className="mt-1 block text-[11px] font-normal opacity-75">{option === "patient"? "Find care and book visits" : "Manage patients and appointments"}</span>
                   </button>
@@ -203,35 +203,35 @@ export default function AuthForm({ mode }: AuthFormProps) {
               </div>
             </div>
             {isSignUp && (
-              <div><label htmlFor="name" className="mb-2 block text-sm font-semibold text-[#173b68]">Full name</label><input id="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your full name" className="auth-input" /></div>
+              <div><label htmlFor="name" className="mb-2 block text-sm font-semibold text-brand-ink">Full name</label><input id="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your full name" className="auth-input" /></div>
             )}
             {isSignUp && role === "doctor" && (
               <>
-                <div><label htmlFor="specialty" className="mb-2 block text-sm font-semibold text-[#173b68]">Specialty</label><input id="specialty" required value={specialty} onChange={(event) => setSpecialty(event.target.value)} placeholder="e.g. Cardiologist" className="auth-input" /></div>
+                <div><label htmlFor="specialty" className="mb-2 block text-sm font-semibold text-brand-ink">Specialty</label><input id="specialty" required value={specialty} onChange={(event) => setSpecialty(event.target.value)} placeholder="e.g. Cardiologist" className="auth-input" /></div>
                 <div>
-                  <label htmlFor="pmdcNumber" className="mb-2 block text-sm font-semibold text-[#173b68]">PMDC registration number</label>
+                  <label htmlFor="pmdcNumber" className="mb-2 block text-sm font-semibold text-brand-ink">PMDC registration number</label>
                   <input id="pmdcNumber" required value={pmdcNumber} onChange={(event) => setPmdcNumber(event.target.value)} placeholder="e.g. 12345-P" className="auth-input" />
                   <p className="mt-1.5 text-xs leading-5 text-[#718399]">Your profile stays hidden from patients until our team verifies your PMDC registration.</p>
                 </div>
               </>
             )}
-            <div><label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#173b68]">Email address</label><input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="auth-input" /></div>
+            <div><label htmlFor="email" className="mb-2 block text-sm font-semibold text-brand-ink">Email address</label><input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="auth-input" /></div>
             <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#173b68]">Password</label>
+              <label htmlFor="password" className="mb-2 block text-sm font-semibold text-brand-ink">Password</label>
               <div className="relative">
                 <input id="password" type={showPassword? "text" : "password"} required minLength={6} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 6 characters" className="auth-input pr-12" />
                 <button type="button" onClick={() => setShowPassword((visible) =>!visible)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#718399]" aria-label={showPassword? "Hide password" : "Show password"}>{showPassword? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
               </div>
             </div>
             {isSignUp && (
-              <div><label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold text-[#173b68]">Confirm password</label><input id="confirmPassword" type="password" required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Repeat your password" className="auth-input" /></div>
+              <div><label htmlFor="confirmPassword" className="mb-2 block text-sm font-semibold text-brand-ink">Confirm password</label><input id="confirmPassword" type="password" required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Repeat your password" className="auth-input" /></div>
             )}
             {errorMessage && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{errorMessage}</p>}
-            <button type="submit" disabled={isSubmitting} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#2563eb] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
               {isSubmitting? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}{isSubmitting? "Please wait..." : isSignUp? "Create account" : "Sign in"}
             </button>
           </form>
-          <p className="mt-7 text-center text-sm text-[#718399]">{isSignUp? "Already have an account?" : "New to MedNoviAI?"}{" "}<Link href={isSignUp? "/login" : "/signup"} className="font-semibold text-[#2563eb] hover:underline">{isSignUp? "Sign in" : "Create an account"}</Link></p>
+          <p className="mt-7 text-center text-sm text-[#718399]">{isSignUp? "Already have an account?" : "New to MedNoviAI?"}{" "}<Link href={isSignUp? "/login" : "/signup"} className="font-semibold text-brand-primary hover:underline">{isSignUp? "Sign in" : "Create an account"}</Link></p>
         </section>
       </div>
     </main>
