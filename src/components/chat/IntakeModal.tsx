@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Activity, User, Calendar, Stethoscope, AlertCircle } from 'lucide-react';
+import { Activity } from 'lucide-react';
 
 export interface PatientContextData {
   name: string;

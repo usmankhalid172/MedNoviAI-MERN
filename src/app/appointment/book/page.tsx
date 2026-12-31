@@ -19,7 +19,7 @@ import {
   type AvailabilityWindow,
 } from "@/lib/doctorSlots";
 import { ChevronRight, Loader2, Check } from "lucide-react";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { bookAppointment, isSlotConflict } from "@/lib/appointmentsClient";
 
 interface Doctor {
@@ -481,7 +481,6 @@ function BookAppointmentContent() {
   if (dataError) {
     return (
       <div className="min-h-screen bg-background">
-        <Toaster position="top-right" richColors />
         <Navbar />
         <main className="container mx-auto px-4 py-16">
           <EmptyState title="Unable to load booking information" message={dataError} />
@@ -493,7 +492,6 @@ function BookAppointmentContent() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Toaster position="top-right" richColors />
       <Navbar />
 
       <main className="container mx-auto px-4 py-8 pb-32">

@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/sheet";
 
 const navLinks = [
-  { name: "How does it work?", href: "#how-it-works" },
-  { name: "About us", href: "#doctors" },
-  { name: "FAQ", href: "#faq" },
-  { name: "Contact", href: "#contact" },
+  { name: "Find a Doctor", href: "/doctors" },
+  { name: "AI Assistant", href: "/chat" },
+  { name: "How it works", href: "/#how-it-works" },
+  { name: "FAQ", href: "/#faq" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export const Navbar: React.FC = () => {
@@ -31,16 +32,16 @@ export const Navbar: React.FC = () => {
 
   const authActions = isLoggedIn ? (
     <button type="button" onClick={handleLogout} className="inline-flex h-10 items-center justify-center gap-2
-       rounded-xl bg-red-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-red-500">
+       rounded-xl border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20">
       <LogOut className="size-4" /> 
       Logout
     </button>
   ) : (
     <>
-      <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-500
-       px-4 text-sm text-white transition-colors hover:bg-blue-700"> Login </Link>
-      <Link href="/signup" className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-500 
-      px-4 text-sm text-white transition-colors hover:bg-blue-700"> Sign Up </Link>
+      <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-xl border border-white/30
+       px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"> Login </Link>
+      <Link href="/signup" className="inline-flex h-10 items-center justify-center rounded-xl bg-blue-500
+      px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700"> Sign Up </Link>
     </>
   );
 

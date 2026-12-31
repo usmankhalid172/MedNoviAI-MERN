@@ -10,7 +10,7 @@ export async function generateMetadata({
 }: DoctorProfilePageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Doctor Profile — MedNoviAI`,
+    title: "Doctor Profile",
     description: `View doctor profile, availability, and patient reviews (ID: ${id})`,
   };
 }
