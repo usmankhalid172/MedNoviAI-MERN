@@ -65,7 +65,7 @@ export const PatientSummaryCard: React.FC<PatientSummaryCardProps> = ({
       </div>
       <div className="mt-2.5 rounded-lg bg-[#0b1727] p-2.5 text-xs text-slate-200 border border-slate-800">
         <span className="font-medium text-slate-400 block text-[10px] uppercase">Primary Symptoms:</span>
-        "{intake.symptoms}"
+        &ldquo;{intake.symptoms}&rdquo;
       </div>
     </div>
   );

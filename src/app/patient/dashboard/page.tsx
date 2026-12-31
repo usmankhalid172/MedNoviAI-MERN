@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { Appointment, AppointmentStatus } from "@/types/appointment";
 
 // ─── Minimal local types for raw Supabase rows ───
@@ -342,7 +342,6 @@ export default function PatientDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50/70 text-slate-800">
-        <Toaster position="top-right" />
         <header className="sticky top-0 z-40 bg-[#173b68] px-4 sm:px-8 py-3.5">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -429,7 +428,6 @@ export default function PatientDashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-50/70 text-slate-800">
-      <Toaster position="top-right" />
       <header className="sticky top-0 z-40 bg-[#173b68] px-4 sm:px-8 py-3.5">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">

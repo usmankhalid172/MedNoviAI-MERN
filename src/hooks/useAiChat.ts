@@ -1,5 +1,5 @@
 ﻿"use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { IntakeData } from "@/components/chat/PatientSummaryCard";
 export interface Message {
   id: string;
@@ -16,6 +16,33 @@ export interface ChatSession {
   createdAt: string;
 }
 const STORAGE_KEY = "mednovi_chat_sessions_v3";
+function makeWelcomeSession(): ChatSession {
+  const now = Date.now();
+  const time = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return {
+    id: now.toString(),
+    title: "New Triage Session",
+    createdAt: time,
+    messages: [
+      {
+        id: "welcome-" + now,
+        sender: "ai",
+        content:
+          "Hello! I am MedNovi AI Assistant. Complete your intake details or describe your symptoms below to get personalized clinical triage guidance.",
+        timestamp: time,
+        suggestedPrompts: [
+          "What should I do for a mild fever?",
+          "When should I see a cardiologist?",
+          "How can I manage tension headaches?",
+        ],
+      },
+    ],
+  };
+}
+
 export const useAiChat = () => {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string>("");
@@ -23,60 +50,47 @@ export const useAiChat = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const createNewSession = useCallback(() => {
+    const newSession = makeWelcomeSession();
+    setSessions((prev) => [newSession, ...prev]);
+    setActiveSessionId(newSession.id);
+  }, []);
+
   useEffect(() => {
+    // Hydrate chat history from localStorage (external system) on mount.
+    // This must run in an effect: reading localStorage during render would
+    // cause a server/client hydration mismatch.
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed: ChatSession[] = JSON.parse(stored);
-        setSessions(parsed);
         if (parsed.length > 0) {
+          // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage hydration, see above
+          setSessions(parsed);
           setActiveSessionId(parsed[0].id);
-        } else {
-          createNewSession();
+          return;
         }
-      } else {
-        createNewSession();
       }
     } catch (e) {
       console.error("Failed to load chat history:", e);
-      createNewSession();
     }
-  }, []);
+    createNewSession();
+  }, [createNewSession]);
   useEffect(() => {
     if (sessions.length > 0) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
     }
   }, [sessions]);
-  const activeSession = sessions.find((s) => s.id === activeSessionId);
-  const messages = activeSession ? activeSession.messages : [];
+  const messages = useMemo(() => {
+    const activeSession = sessions.find((s) => s.id === activeSessionId);
+    return activeSession ? activeSession.messages : [];
+  }, [sessions, activeSessionId]);
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
   useEffect(() => {
     scrollToBottom();
   }, [messages, isLoading]);
-  const createNewSession = () => {
-    const newSession: ChatSession = {
-      id: Date.now().toString(),
-      title: "New Triage Session",
-      createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      messages: [
-        {
-          id: "welcome-" + Date.now(),
-          sender: "ai",
-          content: "Hello! I am MedNovi AI Assistant. Complete your intake details or describe your symptoms below to get personalized clinical triage guidance.",
-          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          suggestedPrompts: [
-            "What should I do for a mild fever?",
-            "When should I see a cardiologist?",
-            "How can I manage tension headaches?"
-          ]
-        },
-      ],
-    };
-    setSessions((prev) => [newSession, ...prev]);
-    setActiveSessionId(newSession.id);
-  };
   const handleSendMessage = async (customContent?: string, intakeData?: IntakeData) => {
     const textToSend = customContent || inputMessage;
     if (!textToSend.trim() && !intakeData) return;
@@ -130,7 +144,7 @@ export const useAiChat = () => {
       setSessions((prev) =>
         prev.map((s) => (s.id === activeSessionId ? { ...s, messages: [...s.messages, aiMsg] } : s))
       );
-    } catch (err) {
+    } catch {
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         sender: "ai",

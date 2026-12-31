@@ -1,7 +1,7 @@
 import AuthForm from "@/components/auth/AuthForm";
 
 export const metadata = {
-  title: "Sign in — MedNoviAI",
+  title: "Sign in",
   description: "Sign in to your MedNoviAI patient or doctor account.",
 };
 

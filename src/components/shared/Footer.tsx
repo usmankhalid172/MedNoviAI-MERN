@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#9dccff]">Company</h2>
-            <nav className="mt-4 flex flex-col gap-3 text-sm text-[#c8daf0]"><a href="#" className="transition-colors hover:text-white">About us</a><a href="#" className="transition-colors hover:text-white">Privacy policy</a><a href="#" className="transition-colors hover:text-white">Terms of service</a></nav>
+            <nav className="mt-4 flex flex-col gap-3 text-sm text-[#c8daf0]"><Link href="/#how-it-works" className="transition-colors hover:text-white">About us</Link><Link href="/privacy" className="transition-colors hover:text-white">Privacy policy</Link><Link href="/terms" className="transition-colors hover:text-white">Terms of service</Link></nav>
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.08] p-5"><div className="flex items-center gap-2 text-sm font-semibold"><span className="flex size-8 items-center justify-center rounded-lg bg-[#2563eb] text-white"><HeartPulse className="size-4" /></span> Care that listens</div><p className="mt-3 text-sm leading-6 text-[#c2d5ec]">Have a question about your care journey? Our support team is here to help.</p><a href="mailto:support@mednoviai.com" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#9dccff]"><Mail className="size-4 text-[#9dccff]" /> support@mednoviai.com <ArrowUpRight className="size-3.5" /></a></div>

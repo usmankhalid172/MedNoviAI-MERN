@@ -31,7 +31,7 @@ export default function MessageBubble({ message }: { message: Message }) {
         {message.isEmergency && (
           <div className="bg-red-950/90 border border-red-700 text-red-200 p-3 rounded-xl flex items-center gap-2 text-xs font-semibold animate-pulse">
             <ShieldAlert className="w-5 h-5 text-red-400 shrink-0" />
-            <span>CRITICAL: Please call emergency services (911/112) immediately!</span>
+            <span>CRITICAL: Please call emergency services (Rescue 1122) immediately!</span>
           </div>
         )}
 

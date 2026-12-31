@@ -68,9 +68,8 @@ export default function AIChatPage() {
       return;
     }
 
-    setConversationId(savedConversationId);
-
     const loadConversation = async () => {
+      setConversationId(savedConversationId);
       try {
         const response = await getConversation(savedConversationId);
 

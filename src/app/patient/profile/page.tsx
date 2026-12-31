@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { Button } from "@/components/ui/button";
-import { toast, Toaster } from "sonner";
+import { toast } from "sonner";
 import { 
   User, 
   Phone, 
@@ -88,9 +88,11 @@ export default function PatientProfilePage() {
       }
 
       toast.success("Profile updated successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Profile update error:", error);
-      toast.error(error.message || "Failed to update profile");
+      toast.error(
+        error instanceof Error ? error.message : "Failed to update profile"
+      );
     } finally {
       setSaving(false);
     }
@@ -106,7 +108,6 @@ export default function PatientProfilePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50/70 text-slate-800">
-      <Toaster position="top-right" richColors />
       <Navbar />
       
       <main className="flex-1 max-w-3xl w-full mx-auto p-4 sm:p-6 lg:p-8 mt-6">

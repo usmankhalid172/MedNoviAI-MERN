@@ -73,7 +73,7 @@ function userFromSession(
 export const AuthProvider = ({
   children,
 }: AuthProviderProps) => {
-  const [isInitializing, setIsInitializing] = useState(true);
+  const [isInitializing, setIsInitializing] = useState(isSupabaseConfigured);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -82,7 +82,6 @@ export const AuthProvider = ({
     let active = true;
 
     if (!isSupabaseConfigured || !supabase) {
-      setIsInitializing(false);
       return () => {
         active = false;
       };

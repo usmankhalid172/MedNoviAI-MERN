@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Doctor } from "@/types/doctor";
@@ -26,9 +27,12 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
       space-y-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-start gap-4">
         {showAvatar ? (
-          <img
+          <Image
             src={doctor.avatar}
             alt={doctor.name}
+            width={64}
+            height={64}
+            unoptimized
             onError={() => setImageFailed(true)}
             className="w-16 h-16 rounded-2xl object-cover bg-slate-100"
           />
