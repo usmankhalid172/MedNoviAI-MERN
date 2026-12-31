@@ -35,6 +35,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [role, setRole] = useState<Role>("patient");
   const [name, setName] = useState("");
   const [specialty, setSpecialty] = useState("");
+  const [pmdcNumber, setPmdcNumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -94,6 +95,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
               role,
              ...(role === "doctor" && {
                 specialty: specialty.trim(),
+                pmdc_number: pmdcNumber.trim(),
+                verification_status: "pending",
               }),
             },
           },
@@ -203,7 +206,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
               <div><label htmlFor="name" className="mb-2 block text-sm font-semibold text-[#173b68]">Full name</label><input id="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your full name" className="auth-input" /></div>
             )}
             {isSignUp && role === "doctor" && (
-              <div><label htmlFor="specialty" className="mb-2 block text-sm font-semibold text-[#173b68]">Specialty</label><input id="specialty" required value={specialty} onChange={(event) => setSpecialty(event.target.value)} placeholder="e.g. Cardiologist" className="auth-input" /></div>
+              <>
+                <div><label htmlFor="specialty" className="mb-2 block text-sm font-semibold text-[#173b68]">Specialty</label><input id="specialty" required value={specialty} onChange={(event) => setSpecialty(event.target.value)} placeholder="e.g. Cardiologist" className="auth-input" /></div>
+                <div>
+                  <label htmlFor="pmdcNumber" className="mb-2 block text-sm font-semibold text-[#173b68]">PMDC registration number</label>
+                  <input id="pmdcNumber" required value={pmdcNumber} onChange={(event) => setPmdcNumber(event.target.value)} placeholder="e.g. 12345-P" className="auth-input" />
+                  <p className="mt-1.5 text-xs leading-5 text-[#718399]">Your profile stays hidden from patients until our team verifies your PMDC registration.</p>
+                </div>
+              </>
             )}
             <div><label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#173b68]">Email address</label><input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="auth-input" /></div>
             <div>

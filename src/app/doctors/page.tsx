@@ -20,6 +20,7 @@ type DoctorRow = {
   rating: number | null;
   avatar_url: string | null;
   specialty: string | null;
+  verification_status?: string | null;
 };
 
 function getSpecialtyName(row: DoctorRow): string {
@@ -145,18 +146,22 @@ function DoctorDirectoryContent() {
         setLoading(true);
         setDoctorsError(false);
 
+        // select("*") keeps this working before and after the
+        // verification_status column is added by the Phase 2 migration.
         const { data, error } = await supabase
           .from("doctors")
-          .select(
-            "id, full_name, specialty, rating, avatar_url"
-          )
+          .select("*")
           .order("rating", { ascending: false });
 
         if (error) {
           throw error;
         }
 
-        const rows = (data ?? []) as unknown as DoctorRow[];
+        const rows = ((data ?? []) as unknown as DoctorRow[]).filter(
+          (doc) =>
+            doc.verification_status !== "pending" &&
+            doc.verification_status !== "rejected"
+        );
 
         const formattedDoctors: Doctor[] = rows.map((doc) => ({
           id: doc.id,
