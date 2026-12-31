@@ -9,7 +9,7 @@
  *    the user, so it must stop being authoritative once profiles exist.
  */
 
-export type AppRole = "doctor" | "patient";
+export type AppRole = "doctor" | "patient" | "admin";
 
 export type GuardDecision =
   | { action: "allow" }
@@ -22,11 +22,16 @@ export function requiredRoleForPath(pathname: string): AppRole | null {
   if (pathname === "/patient" || pathname.startsWith("/patient/")) {
     return "patient";
   }
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return "admin";
+  }
   return null;
 }
 
 export function normalizeRole(value: unknown): AppRole | null {
-  return value === "doctor" || value === "patient" ? value : null;
+  return value === "doctor" || value === "patient" || value === "admin"
+    ? value
+    : null;
 }
 
 /** profiles row wins over user_metadata; unknown roles resolve to null. */
@@ -34,7 +39,11 @@ export function resolveRole(input: {
   profileRole?: unknown;
   metadataRole?: unknown;
 }): AppRole | null {
-  return normalizeRole(input.profileRole) ?? normalizeRole(input.metadataRole);
+  const fromProfile = normalizeRole(input.profileRole);
+  if (fromProfile) return fromProfile;
+  // user_metadata is user-editable, so it can never grant admin.
+  const fromMetadata = normalizeRole(input.metadataRole);
+  return fromMetadata === "admin" ? null : fromMetadata;
 }
 
 export function decideGuard(input: {

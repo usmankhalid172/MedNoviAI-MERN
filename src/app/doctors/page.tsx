@@ -201,15 +201,25 @@ function DoctorDirectoryContent() {
 
     const searchTerm = debouncedSearch.trim().toLowerCase();
 
-    const selectedSpecialtyName = specialties.find(
-      (specialty) => specialty.id === selectedSpecialty
-    )?.name;
+    // The specialty param may be a specialties.id (dropdown), a name
+    // (SEO landing pages link with ?specialty=Cardiology), or a slug.
+    const selectedSpecialtyName =
+      specialties.find((specialty) => specialty.id === selectedSpecialty)
+        ?.name ??
+      specialties.find(
+        (specialty) =>
+          specialty.name.toLowerCase() === selectedSpecialty.toLowerCase()
+      )?.name ??
+      (selectedSpecialty ? selectedSpecialty : undefined);
 
-    // Specialty filter
+    // Specialty filter (case-insensitive; also matches partial names
+    // like "Cardiology" vs doctor.specialty "Cardiologist")
     if (selectedSpecialtyName) {
-      filtered = filtered.filter(
-        (doctor) => doctor.specialty === selectedSpecialtyName
-      );
+      const wanted = selectedSpecialtyName.toLowerCase();
+      filtered = filtered.filter((doctor) => {
+        const have = doctor.specialty.toLowerCase();
+        return have === wanted || have.startsWith(wanted.slice(0, 6));
+      });
     }
 
     // Search filter

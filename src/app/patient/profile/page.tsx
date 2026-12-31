@@ -119,7 +119,7 @@ export default function PatientProfilePage() {
         </Link>
 
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div className="bg-[#173b68] px-6 py-8 sm:px-10 text-white">
+          <div className="bg-brand-ink px-6 py-8 sm:px-10 text-white">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">My Profile</h1>
             <p className="text-blue-200 mt-2 text-sm">
               Keep your personal and medical information up to date for accurate AI consultations and doctor visits.

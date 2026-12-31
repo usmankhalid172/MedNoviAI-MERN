@@ -30,7 +30,7 @@ export const PatientSummaryCard: React.FC<PatientSummaryCardProps> = ({
     }
   };
   return (
-    <div className={`rounded-xl border bg-[#173b68]/80 p-4 text-slate-100 border-blue-800/60 shadow-inner ${compact ? "max-w-md" : "w-full"}`}>
+    <div className={`rounded-xl border bg-brand-ink/80 p-4 text-slate-100 border-blue-800/60 shadow-inner ${compact ? "max-w-md" : "w-full"}`}>
       <div className="flex items-center justify-between border-b border-blue-900/60 pb-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">

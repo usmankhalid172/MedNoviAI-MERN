@@ -50,8 +50,8 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
                 onClick={() => onSelectSession(session.id)}
                 className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-all cursor-pointer ${
                   session.id === activeSessionId
-                    ? "bg-[#173b68] text-blue-200 font-semibold border border-blue-500/40"
-                    : "text-slate-400 hover:bg-[#173b68]/40 hover:text-slate-200"
+                    ? "bg-brand-ink text-blue-200 font-semibold border border-blue-500/40"
+                    : "text-slate-400 hover:bg-brand-ink/40 hover:text-slate-200"
                 }`}
               >
                 <MessageSquare className="h-4 w-4 shrink-0" />

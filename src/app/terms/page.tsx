@@ -81,7 +81,7 @@ export default function TermsPage() {
         <p className="mt-2 text-sm text-[#60758b]">
           Effective date: 31 December 2026
         </p>
-        <p className="mt-6 text-sm leading-6 text-[#334155]">
+        <p className="mt-6 text-sm leading-6 text-text-secondary">
           By using MedNoviAI you agree to these terms. Please read them
           carefully, especially the limits of the AI assistant.
         </p>
@@ -93,7 +93,7 @@ export default function TermsPage() {
             {section.body.map((paragraph) => (
               <p
                 key={paragraph}
-                className="mt-2 text-sm leading-6 text-[#334155]"
+                className="mt-2 text-sm leading-6 text-text-secondary"
               >
                 {paragraph}
               </p>

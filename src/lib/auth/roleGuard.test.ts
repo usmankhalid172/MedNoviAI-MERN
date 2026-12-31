@@ -10,6 +10,8 @@ describe("requiredRoleForPath", () => {
     expect(requiredRoleForPath("/doctor/dashboard")).toBe("doctor");
     expect(requiredRoleForPath("/doctor")).toBe("doctor");
     expect(requiredRoleForPath("/patient/appointments")).toBe("patient");
+    expect(requiredRoleForPath("/admin")).toBe("admin");
+    expect(requiredRoleForPath("/admin/doctors")).toBe("admin");
     expect(requiredRoleForPath("/doctors")).toBeNull();
     expect(requiredRoleForPath("/chat")).toBeNull();
     expect(requiredRoleForPath("/")).toBeNull();
@@ -30,7 +32,10 @@ describe("resolveRole", () => {
     expect(resolveRole({ profileRole: null, metadataRole: "doctor" })).toBe(
       "doctor"
     );
-    expect(resolveRole({ profileRole: "admin", metadataRole: "superuser" })).toBeNull();
+    expect(resolveRole({ profileRole: "admin", metadataRole: "patient" })).toBe("admin");
+    // metadata is user-editable: it can never grant admin
+    expect(resolveRole({ profileRole: null, metadataRole: "admin" })).toBeNull();
+    expect(resolveRole({ profileRole: "superuser", metadataRole: "x" })).toBeNull();
     expect(resolveRole({})).toBeNull();
   });
 });
@@ -104,5 +109,24 @@ describe("decideGuard", () => {
         role: null,
       })
     ).toEqual({ action: "redirect", to: "/unauthorized" });
+  });
+});
+
+describe("admin guard", () => {
+  it("redirects unauthenticated /admin to login", () => {
+    expect(decideGuard({ pathname: "/admin", isAuthenticated: false, role: null }))
+      .toEqual({ action: "redirect", to: "/login?next=%2Fadmin" });
+  });
+  it("blocks doctor and patient from /admin", () => {
+    for (const role of ["doctor", "patient", null] as const) {
+      expect(decideGuard({ pathname: "/admin", isAuthenticated: true, role }))
+        .toEqual({ action: "redirect", to: "/unauthorized" });
+    }
+  });
+  it("allows admin, and admin does not inherit doctor/patient areas", () => {
+    expect(decideGuard({ pathname: "/admin", isAuthenticated: true, role: "admin" }))
+      .toEqual({ action: "allow" });
+    expect(decideGuard({ pathname: "/doctor/dashboard", isAuthenticated: true, role: "admin" }))
+      .toEqual({ action: "redirect", to: "/unauthorized" });
   });
 });

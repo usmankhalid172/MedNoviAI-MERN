@@ -29,6 +29,7 @@
  */
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { slotConflictMessage } from "@/lib/slotConflict";
 import {
   DEFAULT_SLOT_WINDOW,
   MIN_LEAD_MINUTES,
@@ -515,12 +516,9 @@ export async function bookAppointment(
   if (error) {
     // 23505 is the partial unique index: a concurrent booking won the race
     // after the check above. Same user-visible outcome, different cause.
-    if (error.code === "23505" || /duplicate key|already exists/i.test(error.message)) {
-      return failure(
-        "slot_taken",
-        "That time slot has just been booked. Please choose another time.",
-        409
-      );
+    const conflict = slotConflictMessage(error);
+    if (conflict) {
+      return failure("slot_taken", conflict, 409);
     }
 
     if (/row-level security|42501/i.test(error.message)) {
@@ -644,12 +642,9 @@ export async function rescheduleAppointment(
     .maybeSingle();
 
   if (error) {
-    if (error.code === "23505" || /duplicate key|already exists/i.test(error.message)) {
-      return failure(
-        "slot_taken",
-        "That time slot has just been booked. Please choose another time.",
-        409
-      );
+    const conflict = slotConflictMessage(error);
+    if (conflict) {
+      return failure("slot_taken", conflict, 409);
     }
     return failure("upstream", `Could not reschedule: ${error.message}`, 502);
   }

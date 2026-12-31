@@ -27,12 +27,12 @@ export default function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask MedNoviAI about health symptoms..."
           disabled={disabled}
-          className="flex-1 min-w-0 bg-slate-800/90 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-3.5 sm:px-4 py-3 border border-slate-700/80 focus:outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] transition-all disabled:opacity-50"
+          className="flex-1 min-w-0 bg-slate-800/90 text-slate-100 placeholder-slate-400 text-xs sm:text-sm rounded-xl px-3.5 sm:px-4 py-3 border border-slate-700/80 focus:outline-none focus:border-violet-600 focus:ring-1 focus:ring-violet-600 transition-all disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={disabled || !input.trim()}
-          className="bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-40 text-white p-3 sm:p-3.5 rounded-xl transition-all duration-200 shrink-0 shadow-lg shadow-purple-900/30 flex items-center justify-center"
+          className="bg-violet-600 hover:bg-violet-700 disabled:opacity-40 text-white p-3 sm:p-3.5 rounded-xl transition-all duration-200 shrink-0 shadow-lg shadow-purple-900/30 flex items-center justify-center"
           aria-label="Send message"
         >
           <SendHorizontal className="w-4 h-4 sm:w-5 sm:h-5" />
