@@ -84,10 +84,19 @@ export default function Home() {
                     .from("doctors")
                     .select("*")
                     .order("rating", { ascending: false })
-                    .limit(3);
+                    .limit(12);
                 if (error) throw error;
                 if (!cancelled) {
-                    setFeaturedDoctors(((data ?? []) as DoctorRow[]).map(toFeaturedDoctor));
+                    setFeaturedDoctors(
+                        ((data ?? []) as DoctorRow[])
+                            .filter(
+                                (row) =>
+                                    row.verification_status !== "pending" &&
+                                    row.verification_status !== "rejected"
+                            )
+                            .slice(0, 3)
+                            .map(toFeaturedDoctor)
+                    );
                 }
             } catch (error) {
                 console.error("Error fetching featured doctors:", error);
