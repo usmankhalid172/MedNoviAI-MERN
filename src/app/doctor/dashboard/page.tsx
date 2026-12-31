@@ -172,6 +172,7 @@ export default function Dashboard() {
     useState<ProfileErrors>({});
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileLoading, setProfileLoading] = useState(true);
+  const [verificationPending, setVerificationPending] = useState(false);
 
   const doctorId = user?.id;
   const displayName = user?.name || "Doctor";
@@ -189,6 +190,47 @@ export default function Dashboard() {
       });
     }
   }, [isLoggedIn]);
+
+
+  /* -------- Verification status (Phase 2) -------- */
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadVerification() {
+      if (!doctorId || !supabase || !isSupabaseConfigured) return;
+      try {
+        // profiles is the source of truth after the Phase 2 migration;
+        // both queries are defensive so this works before it is applied.
+        const profileResult = await supabase
+          .from("profiles")
+          .select("verification_status")
+          .eq("id", doctorId)
+          .maybeSingle();
+        let status = (
+          profileResult.data as { verification_status?: string } | null
+        )?.verification_status;
+        if (!status) {
+          const doctorResult = await supabase
+            .from("doctors")
+            .select("*")
+            .eq("id", doctorId)
+            .maybeSingle();
+          status = (
+            doctorResult.data as { verification_status?: string } | null
+          )?.verification_status;
+        }
+        if (!cancelled) {
+          setVerificationPending(status === "pending");
+        }
+      } catch {
+        // Column/table not there yet — no banner.
+      }
+    }
+    loadVerification();
+    return () => {
+      cancelled = true;
+    };
+  }, [doctorId]);
 
   /* --------------------- Load appointments ------------------------ */
 
@@ -751,6 +793,20 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Doctor Dashboard
           </h1>
+
+          {verificationPending && (
+            <section
+              role="status"
+              className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            >
+              <p className="font-semibold">Verification pending</p>
+              <p className="mt-1 leading-6">
+                Your PMDC registration is being verified. Your profile is
+                hidden from patients until verification is complete — you
+                can still set up your profile and availability meanwhile.
+              </p>
+            </section>
+          )}
 
           {/* Doctor Portal Navigation */}
           <section

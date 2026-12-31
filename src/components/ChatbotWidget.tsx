@@ -13,6 +13,7 @@ export default function ChatbotWidget({
 }: {
   patientId?: string;
 }) {
+  void patientId;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -37,40 +38,30 @@ export default function ChatbotWidget({
     setIsLoading(true);
 
     try {
-      const apiBaseUrl =
-        process.env.NEXT_PUBLIC_API_BASE_URL ||
-        process.env.NEXT_PUBLIC_API_URL ||
-        "http://localhost:5000";
-
-      const res = await fetch(`${apiBaseUrl}/api/ai/query`, {
+      const res = await fetch("/api/ai/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          question: userMsg.text,
+          message: userMsg.text,
           conversationId,
-          patientId,
+          history: messages.map((item) => ({
+            role: item.sender,
+            content: item.text,
+          })),
         }),
       });
 
-      if (!res.ok) {
-        throw new Error("Failed to get AI response");
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok || !data?.message) {
+        throw new Error(
+          data?.error ||
+            "The AI assistant is unavailable right now. Please try again shortly."
+        );
       }
-
-      const data = await res.json();
-
-      const botReply =
-        data.response ||
-        data.data?.response ||
-        data.reply ||
-        "Received response from assistant.";
 
       if (data.conversationId) {
         setConversationId(data.conversationId);
-      } else if (data.data?.conversationId) {
-        setConversationId(data.data.conversationId);
       }
 
       setMessages((prev) => [
@@ -78,7 +69,7 @@ export default function ChatbotWidget({
         {
           id: (Date.now() + 1).toString(),
           sender: "assistant",
-          text: botReply,
+          text: data.message,
         },
       ]);
     } catch (error) {
@@ -89,7 +80,10 @@ export default function ChatbotWidget({
         {
           id: (Date.now() + 1).toString(),
           sender: "assistant",
-          text: "Connection error. Please verify backend is running.",
+          text:
+            error instanceof Error
+              ? error.message
+              : "The AI assistant is unavailable right now.",
         },
       ]);
     } finally {

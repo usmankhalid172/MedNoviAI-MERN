@@ -1,14 +1,15 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import {
+  AiServiceError,
   getConversation,
+  saveConversationMessages,
   sendChatMessage,
   submitIntakeSummary,
   symptomCheck,
   type IntakeSummaryData,
   type SymptomCheckResponse,
 } from "@/services/aiService";
-import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
 interface Message {
@@ -73,7 +74,7 @@ export default function AIChatPage() {
       try {
         const response = await getConversation(savedConversationId);
 
-        const conversation = response?.data ?? response;
+        const conversation = response;
 
         if (!conversation?.messages) {
           return;
@@ -164,9 +165,16 @@ export default function AIChatPage() {
     setIsTyping(true);
 
     try {
+      const history = messages
+        .filter((item) => item.id !== "welcome")
+        .map((item) => ({
+          role: item.sender === "user" ? ("user" as const) : ("assistant" as const),
+          content: item.text,
+        }));
       const response = await sendChatMessage(
         messageText,
-        conversationId || undefined
+        conversationId || undefined,
+        history
       );
 
       const nextConversationId =
@@ -190,25 +198,35 @@ export default function AIChatPage() {
         time: formatTime(),
       };
 
-      setMessages((prev) => [
-        ...prev,
-        aiMsg,
-      ]);
+      const nextMessages = [...messages, userMsg, aiMsg];
+      setMessages(nextMessages);
+      saveConversationMessages(
+        nextConversationId || conversationId || "local",
+        nextMessages
+          .filter((item) => item.id !== "welcome")
+          .map((item) => ({
+            id: item.id,
+            role: item.sender === "user" ? ("user" as const) : ("assistant" as const),
+            content: item.text,
+            timestamp: new Date().toISOString(),
+          }))
+      );
     } catch (error) {
       console.error(
         "AI chat error:",
         error
       );
 
-      setErrorMessage(
-        "Unable to connect to the AI service. Please check the API connection and authentication."
-      );
+      const honestMessage =
+        error instanceof AiServiceError
+          ? error.message
+          : "The AI assistant is unavailable right now. Please try again shortly.";
+      setErrorMessage(honestMessage);
 
       const errorMsg: Message = {
         id: `error-${Date.now()}`,
         sender: "ai",
-        text:
-          "I could not connect to the AI service right now. Please try again.",
+        text: honestMessage,
         time: formatTime(),
       };
 
@@ -227,22 +245,7 @@ export default function AIChatPage() {
         "User ID not found. Please log in again."
       );
     }
-
-    const response = await api.get(
-      `/patients/user/${user.id}`
-    );
-
-    const patient =
-      response.data?.data ??
-      response.data;
-
-    if (!patient?.id) {
-      throw new Error(
-        "Patient ID was not returned by the API."
-      );
-    }
-
-    return patient.id;
+    return user.id;
   };
 
   const handleIntakeSubmit = async (
