@@ -1,8 +1,10 @@
 /**
  * Server-only AI provider calls (Gemini primary, Groq fallback) via fetch.
  * No SDK dependencies. Keys come from server env vars only:
- *   GEMINI_API_KEY / GEMINI_MODEL (default gemini-2.5-flash)
- *   GROQ_API_KEY   / GROQ_MODEL   (default llama-3.3-70b-versatile)
+ *   GEMINI_API_KEYS (comma-separated, rotated) or GEMINI_API_KEY
+ *   GROQ_API_KEYS   (comma-separated, rotated) or GROQ_API_KEY
+ *   GEMINI_MODEL (default gemini-2.5-flash)
+ *   GROQ_MODEL   (default llama-3.3-70b-versatile)
  */
 import {
   TRIAGE_SYSTEM_PROMPT,
@@ -16,8 +18,29 @@ export interface AiCompletion {
   provider: AiProvider;
 }
 
+export function parseApiKeys(
+  plural: string | undefined,
+  singular: string | undefined
+): string[] {
+  const keys = (plural ?? "")
+    .split(",")
+    .map((key) => key.trim())
+    .filter(Boolean);
+  const single = singular?.trim();
+  if (single && !keys.includes(single)) keys.push(single);
+  return keys;
+}
+
+export function geminiApiKeys(): string[] {
+  return parseApiKeys(process.env.GEMINI_API_KEYS, process.env.GEMINI_API_KEY);
+}
+
+export function groqApiKeys(): string[] {
+  return parseApiKeys(process.env.GROQ_API_KEYS, process.env.GROQ_API_KEY);
+}
+
 export function isAiConfigured(): boolean {
-  return Boolean(process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY);
+  return geminiApiKeys().length > 0 || groqApiKeys().length > 0;
 }
 
 const PROVIDER_TIMEOUT_MS = 30_000;
@@ -36,11 +59,10 @@ async function fetchWithTimeout(
 }
 
 async function callGemini(
+  apiKey: string,
   message: string,
   history: TriageHistoryMessage[]
 ): Promise<string> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY not configured");
   const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
   const contents = [
@@ -87,11 +109,10 @@ async function callGemini(
 }
 
 async function callGroq(
+  apiKey: string,
   message: string,
   history: TriageHistoryMessage[]
 ): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) throw new Error("GROQ_API_KEY not configured");
   const model = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
 
   const response = await fetchWithTimeout(
@@ -142,11 +163,11 @@ export async function runTriageCompletion(
     provider: AiProvider;
     run: () => Promise<string>;
   }> = [];
-  if (process.env.GEMINI_API_KEY) {
-    attempts.push({ provider: "gemini", run: () => callGemini(message, history) });
+  for (const key of geminiApiKeys()) {
+    attempts.push({ provider: "gemini", run: () => callGemini(key, message, history) });
   }
-  if (process.env.GROQ_API_KEY) {
-    attempts.push({ provider: "groq", run: () => callGroq(message, history) });
+  for (const key of groqApiKeys()) {
+    attempts.push({ provider: "groq", run: () => callGroq(key, message, history) });
   }
 
   let lastError: unknown = null;
