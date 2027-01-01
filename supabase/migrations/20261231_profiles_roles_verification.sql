@@ -1,8 +1,9 @@
 -- ============================================================================
 -- MedNoviAI Phase 2: server-side roles + doctor verification
--- File only — apply manually in the Supabase SQL editor (or supabase CLI)
--- against the project, after reviewing. Muse has NOT applied this to any
--- live database.
+-- Applied to live project zchrsfxmnujsvjbedmdc on 2027-01-01 (with the
+-- additive-column, empty-JWT and grandfathering corrections below, which
+-- the live database required). Apply manually in the Supabase SQL editor
+-- (or supabase CLI) against other projects, after reviewing.
 --
 -- What it does:
 --   1. public.profiles: one row per auth user, role stored server-side
@@ -35,6 +36,18 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- The live profiles table already existed without several of these
+-- columns, so add any that are missing (no-op on a fresh database).
+alter table public.profiles
+  add column if not exists email text,
+  add column if not exists full_name text,
+  add column if not exists role text not null default 'patient',
+  add column if not exists specialty text,
+  add column if not exists pmdc_number text,
+  add column if not exists verification_status text not null default 'pending',
+  add column if not exists created_at timestamptz not null default now(),
+  add column if not exists updated_at timestamptz not null default now();
 
 -- Patients do not need verification; only doctors start as pending.
 -- (Enforced in app logic + the trigger below.)
@@ -73,8 +86,10 @@ create policy "profiles_update_own"
   with check (auth.uid() = id);
 
 -- Users must not promote themselves: block role / verification changes
--- from the anon/authenticated roles. service_role bypasses RLS and this
--- trigger checks the JWT role claim, so admin updates still work.
+-- from the anon/authenticated roles. Allowed: service_role, and an empty
+-- JWT role claim (SQL editor / direct postgres sessions have no JWT).
+-- Migration 2 replaces this with the final version that also allows
+-- public.is_admin().
 create or replace function public.prevent_profile_privilege_change()
 returns trigger
 language plpgsql
@@ -82,7 +97,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if coalesce(auth.jwt() ->> 'role', '') <> 'service_role' then
+  if coalesce(auth.jwt() ->> 'role', '') not in ('service_role', '') then
     if new.role is distinct from old.role then
       raise exception 'role can only be changed by an administrator';
     end if;
@@ -155,6 +170,15 @@ select
   'verified'
 from auth.users u
 on conflict (id) do nothing;
+
+-- Grandfather everyone who already existed when this migration ran:
+-- pre-existing profiles rows (created before the verification columns
+-- existed) default to 'pending', so mark them verified. New doctor
+-- signups still start as 'pending' via the trigger above. Do not re-run
+-- this statement later, or genuinely pending doctors would be verified.
+update public.profiles
+set verification_status = 'verified'
+where verification_status = 'pending';
 
 commit;
 
