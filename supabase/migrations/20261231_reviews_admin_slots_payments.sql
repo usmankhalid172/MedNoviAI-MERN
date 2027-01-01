@@ -1,14 +1,15 @@
 -- ============================================================================
 -- MedNoviAI Phase 3: reviews, admin role, slot locking, payment method
--- File only — apply manually in the Supabase SQL editor after reviewing.
--- Muse has NOT applied this to any live database.
+-- Applied to live project zchrsfxmnujsvjbedmdc on 2027-01-01.
+-- Apply manually in the Supabase SQL editor after reviewing.
 -- Run AFTER 20261231_profiles_roles_verification.sql.
 --
 --   1. public.reviews: one review per completed appointment.
 --   2. profiles.role may be 'admin' (set via SQL/service role only —
 --      user_metadata can never grant admin, enforced in app roleGuard).
 --   3. is_admin() helper + admin RLS policies (read profiles, approve
---      doctors, read appointments for counts).
+--      doctors, read appointments for counts), and the final
+--      prevent_profile_privilege_change() with an is_admin() exception.
 --   4. Partial unique index: one live booking per doctor/date/time
 --      (idempotent; same index as supabase/appointment_booking.sql).
 --   5. appointments.payment_method ('pay_at_clinic' | 'advance_wallet').
@@ -79,6 +80,31 @@ $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
 
+-- Final version of the Phase 2 privilege guard (is_admin() only exists
+-- from this migration on): role / verification changes are allowed for
+-- service_role, empty-JWT sessions (SQL editor / direct postgres), and
+-- admins acting through the app; everyone else is blocked.
+create or replace function public.prevent_profile_privilege_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if coalesce(auth.jwt() ->> 'role', '') not in ('service_role', '')
+     and not public.is_admin() then
+    if new.role is distinct from old.role then
+      raise exception 'role can only be changed by an administrator';
+    end if;
+    if new.verification_status is distinct from old.verification_status then
+      raise exception 'verification_status can only be changed by an administrator';
+    end if;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
 -- 3. Admin RLS ------------------------------------------------------------------
 drop policy if exists "profiles_admin_read" on public.profiles;
 create policy "profiles_admin_read"
@@ -102,12 +128,9 @@ create policy "appointments_admin_read"
   on public.appointments for select
   using (public.is_admin());
 
--- NOTE: the Phase 2 prevent_profile_privilege_change trigger blocks
--- role/verification changes from authenticated users, including admins
--- acting through the app. Admin approve/reject therefore updates
--- doctors.verification_status (no such trigger there) and profiles
--- verification via service role until that trigger is relaxed for
--- is_admin(). The admin UI updates both defensively and reports errors.
+-- NOTE: prevent_profile_privilege_change (final version above) lets
+-- is_admin() users change role/verification through the app, so admin
+-- approve/reject can update both doctors and profiles.
 
 -- 4. Slot locking (double-booking guard) ---------------------------------------
 -- Fails if duplicate live bookings already exist for a slot; resolve
