@@ -24,9 +24,36 @@ describe("detectEmergency", () => {
     expect(detectEmergency("سینے میں درد ہے")).toBe(true);
   });
 
+  it("flags Roman Urdu red flags with intervening adjectives", () => {
+    // Exact sentence that slipped through live on 2027-01-02.
+    expect(
+      detectEmergency("seene mein shadeed dard hai aur saans mushkil ho raha hai")
+    ).toBe(true);
+    expect(detectEmergency("chhati mein bohat tez dard ho raha hai")).toBe(true);
+    expect(detectEmergency("seene mein jalan aur bhari pan hai")).toBe(true);
+    expect(detectEmergency("saans lene mein bohat mushkil ho rahi hai")).toBe(true);
+    expect(detectEmergency("saans lene mein takleef hai")).toBe(true);
+    expect(detectEmergency("zakham se zyada khoon beh raha hai")).toBe(true);
+    expect(detectEmergency("us ko falij ho gaya hai, munh terha ho gaya")).toBe(true);
+    expect(detectEmergency("dil ka dora par gaya hai")).toBe(true);
+    expect(detectEmergency("mirgi ka daura par gaya")).toBe(true);
+    expect(detectEmergency("us ne zehar kha liya hai")).toBe(true);
+    expect(detectEmergency("mein khudkushi karna chahta hoon")).toBe(true);
+  });
+
+  it("flags flexible English red flags", () => {
+    expect(detectEmergency("severe crushing chest pain")).toBe(true);
+    expect(detectEmergency("pain in my chest since an hour")).toBe(true);
+    expect(detectEmergency("breathing is very difficult")).toBe(true);
+    expect(detectEmergency("bleeding heavily from the wound")).toBe(true);
+  });
+
   it("does not flag routine symptoms", () => {
     expect(detectEmergency("mild headache and slight fever since yesterday")).toBe(false);
     expect(detectEmergency("skin rash on my arm, itchy")).toBe(false);
+    expect(detectEmergency("mujhe 2 din se bukhar aur sar dard hai")).toBe(false);
+    expect(detectEmergency("khoon ka test karwana hai kal")).toBe(false);
+    expect(detectEmergency("pait mein halka dard hai khana khane ke baad")).toBe(false);
     expect(detectEmergency("")).toBe(false);
   });
 });

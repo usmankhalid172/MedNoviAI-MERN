@@ -56,33 +56,62 @@ Respond with ONLY a JSON object (no markdown fences) with exactly these fields:
  * This runs before any AI call so a clear emergency always gets the
  * Rescue 1122 advice, even if no AI provider is configured.
  */
+// Word-window matching: red-flag keywords with up to 3 intervening words,
+// so adjectives ("seene mein shadeed dard") do not break detection.
+const W = String.raw`(?:\s+\S+){0,3}?\s+`;
 const EMERGENCY_PATTERNS: RegExp[] = [
   // English
-  /\bchest (pain|pressure|tightness|heaviness)\b/i,
-  /\b(can'?t|cannot|difficulty|trouble|hard) (to )?breath/i,
+  new RegExp(String.raw`\bchest${W}(pain|pressure|tightness|heaviness|discomfort)\b`, "i"),
+  new RegExp(String.raw`\bpain${W}(chest|heart)\b`, "i"),
+  /\b(can'?t|cannot|difficulty|trouble|hard|unable) (to )?breath/i,
+  new RegExp(String.raw`\bbreathing${W}(difficulty|trouble|problem|hard|difficult)\b`, "i"),
   /\bshortness of breath\b/i,
-  /\b(face|arm|leg) (drooping|weakness|numbness)\b/i,
+  new RegExp(String.raw`\b(face|arm|leg)${W}(drooping|weakness|numbness|paralys)`, "i"),
   /\bslurred speech\b/i,
-  /\b(unconscious|passed out|fainted|not responding)\b/i,
-  /\bsevere bleeding\b/i,
-  /\b(vomiting|coughing) blood\b/i,
+  /\b(unconscious|passed out|fainted|not responding|unresponsive)\b/i,
+  new RegExp(String.raw`\b(severe|heavy|uncontrolled)${W}bleeding\b`, "i"),
+  /\bbleeding (heavily|a lot|nonstop|won'?t stop)\b/i,
+  new RegExp(String.raw`\b(vomiting|coughing|throwing up)${W}blood\b`, "i"),
   /\bseizure(s)?\b/i,
-  /\b(suicidal|kill myself|end my life|want to die)\b/i,
-  /\b(throat|tongue|lips?) (swelling|swollen)\b/i,
+  /\b(suicidal|suicide|kill myself|end my life|want to die|harm myself)\b/i,
+  new RegExp(String.raw`\b(throat|tongue|lips?)${W}(swelling|swollen|closing)\b`, "i"),
   /\bheart attack\b/i,
   /\bstroke\b/i,
-  // Roman Urdu
-  /\bseene? (mein|main|me) (dard|jalan|bhari)/i,
-  /\bsaans (nahi|naheen|ruk|phool)/i,
-  /\bbehosh\b/i,
-  /\bkhun (beh|nikal|aa) raha/i,
+  new RegExp(String.raw`\b(poison|poisoned)${W}(swallowed|drank|taken|ingested)\b`, "i"),
+  /\b(swallowed|drank) (poison|bleach|acid)\b/i,
+  // Roman Urdu — chest pain/pressure (seena/chhati ... dard/jalan/bhari)
+  new RegExp(String.raw`\b(seene?|seena|chh?ati|chhati)${W}(dard|jalan|bhari|dabao|ghutan)\b`, "i"),
+  new RegExp(String.raw`\b(dard|jalan)${W}(seene?|seena|chh?ati|chhati)\b`, "i"),
+  // Roman Urdu — breathing difficulty (saans ... mushkil/takleef/nahi/ruk)
+  new RegExp(String.raw`\bsaans${W}(mushkil|takleef|nahi|naheen|ruk|phool|ghut|band)\b`, "i"),
+  new RegExp(String.raw`\b(mushkil|takleef)${W}saans\b`, "i"),
+  // Roman Urdu — unconscious, bleeding, stroke, heart attack
+  /\bbehosh(i)?\b/i,
+  /\bhosh nahi\b/i,
+  new RegExp(String.raw`\b(khoon|khun)${W}(beh|nikal|aa raha|gir)\b`, "i"),
+  /\b(zyada|bohat|bahut) (khoon|khun)\b/i,
+  /\b(khoon|khun) ki ulti\b/i,
+  /\bfalij\b/i,
+  /\bmunh (terha|tedha|teda)\b/i,
+  /\bdil ka (dora|daura|doura)\b/i,
+  new RegExp(String.raw`\bdil${W}(dard|dabao)\b`, "i"),
+  // Roman Urdu — seizure, suicide, poisoning
+  /\b(mirgi|daura|dora) (par|pad|aa) (gaya|gayi|raha)\b/i,
+  /\bjhatke aa rahe\b/i,
   /\bkhudkushi\b/i,
-  /\bmarna chahta\b/i,
-  // Urdu script
-  /سینے میں درد/,
-  /سانس نہیں/,
+  /\bmarna chaht(a|i)\b/i,
+  /\bjaan lena chaht(a|i)\b/i,
+  /\bzeh(a)?r (kha|pi|khaya|piya|liya)\b/i,
+  // Urdu script (flexible windows)
+  /سینے[^\n]{0,20}(درد|جلن|بھاری)/,
+  /چھاتی[^\n]{0,20}(درد|جلن|بھاری)/,
+  /سانس[^\n]{0,20}(مشکل|نہیں|تکلیف|رک|پھول)/,
   /بے ہوش/,
   /خودکشی/,
+  /خون[^\n]{0,15}(بہہ|نکل)/,
+  /فالج/,
+  /دل کا دورہ/,
+  /زہر (کھا|پی)/,
 ];
 
 export function detectEmergency(text: string): boolean {
